@@ -1,0 +1,53 @@
+def display_menu():
+    print("\nMenu:")
+    print("1. Display the numbers")
+    print("2. Display the numbers in reverse order")
+    print("3. Display values at even indices")
+    print("4. Display values at odd indices")
+    print("5. Rotate array to the right")
+    print("6. Rotate array to the left")
+    print("7. Exit")
+
+def rotate_right(arr, k):
+    k = k % len(arr)  # Handle cases where k is greater than the length of the array
+    return arr[-k:] + arr[:-k]
+
+def rotate_left(arr, k):
+    k = k % len(arr)  # Handle cases where k is greater than the length of the array
+    return arr[k:] + arr[:k]
+
+def main():
+    numbers = []
+    print("Please enter 10 integers:")
+    for i in range(10):
+        num = int(input(f"Enter integer {i + 1}: "))
+        numbers.append(num)
+
+    while True:
+        display_menu()
+        choice = int(input("Enter your choice (1-7): "))
+
+        if choice == 1:
+            print("Numbers:", numbers)
+        elif choice == 2:
+            print("Numbers in reverse order:", numbers[::-1])
+        elif choice == 3:
+            print("Values at even indices:", [numbers[i] for i in range(0, len(numbers), 2)])
+        elif choice == 4:
+            print("Values at odd indices:", [numbers[i] for i in range(1, len(numbers), 2)])
+        elif choice == 5:
+            k = int(input("Enter the number of positions to rotate to the right: "))
+            numbers = rotate_right(numbers, k)
+            print("Array after rotation to the right:", numbers)
+        elif choice == 6:
+            k = int(input("Enter the number of positions to rotate to the left: "))
+            numbers = rotate_left(numbers, k)
+            print("Array after rotation to the left:", numbers)
+        elif choice == 7:
+            print("Exiting the program.")
+            break
+        else:
+            print("Invalid choice. Please try again.")
+
+if __name__ == "__main__":
+    main()
